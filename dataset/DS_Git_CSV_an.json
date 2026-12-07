@@ -16,7 +16,7 @@
 			"location": {
 				"type": "HttpServerLocation",
 				"relativeUrl": {
-					"value": "@concat('anshlambagit/AnshLambaYoutube/refs/heads/main/ADF_Project/,dataset().FileName')",
+					"value": "@concat('anshlambagit/AnshLambaYoutube/refs/heads/main/ADF_Project/',dataset().FileName)",
 					"type": "Expression"
 				}
 			},
