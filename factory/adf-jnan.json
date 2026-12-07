@@ -1,0 +1,16 @@
+{
+	"name": "adf-jnan",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "7f58a1b4-dc71-48a9-bc67-7ba9148074bf",
+		"tenantId": "8e3ce310-facb-4cb8-8192-f4104f4a7e3a"
+	}
+}
