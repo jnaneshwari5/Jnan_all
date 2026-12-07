@@ -8,6 +8,10 @@
 				"dependsOn": [],
 				"userProperties": [],
 				"typeProperties": {
+					"items": {
+						"value": "@pipeline().parameters.SourceFiles",
+						"type": "Expression"
+					},
 					"activities": [
 						{
 							"name": "copyGitToBronz",
@@ -56,13 +60,25 @@
 							"inputs": [
 								{
 									"referenceName": "DS_Git_CSV_an",
-									"type": "DatasetReference"
+									"type": "DatasetReference",
+									"parameters": {
+										"FileName": {
+											"value": "@item()",
+											"type": "Expression"
+										}
+									}
 								}
 							],
 							"outputs": [
 								{
 									"referenceName": "DS_ADLS_1",
-									"type": "DatasetReference"
+									"type": "DatasetReference",
+									"parameters": {
+										"SinkFileName": {
+											"value": "@item()",
+											"type": "Expression"
+										}
+									}
 								}
 							]
 						}
@@ -72,7 +88,7 @@
 		],
 		"parameters": {
 			"SourceFiles": {
-				"type": "string",
+				"type": "array",
 				"defaultValue": [
 					{
 						"FileName": "DimAirline"
