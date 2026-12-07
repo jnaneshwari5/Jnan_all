@@ -90,15 +90,9 @@
 			"SourceFiles": {
 				"type": "array",
 				"defaultValue": [
-					{
-						"FileName": "DimAirline"
-					},
-					{
-						"FileName": "DimFlight"
-					},
-					{
-						"FileName": "DimPassenger"
-					}
+					"DimAirline",
+					"DimFlight",
+					"DimPassenger"
 				]
 			}
 		},
