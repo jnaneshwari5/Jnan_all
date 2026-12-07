@@ -5,12 +5,20 @@
 			"referenceName": "HttpServer_git",
 			"type": "LinkedServiceReference"
 		},
+		"parameters": {
+			"FileName": {
+				"type": "string"
+			}
+		},
 		"annotations": [],
 		"type": "DelimitedText",
 		"typeProperties": {
 			"location": {
 				"type": "HttpServerLocation",
-				"relativeUrl": "anshlambagit/AnshLambaYoutube/refs/heads/main/ADF_Project/DimAirline.csv"
+				"relativeUrl": {
+					"value": "@concat('anshlambagit/AnshLambaYoutube/refs/heads/main/ADF_Project/,dataset().FileName')",
+					"type": "Expression"
+				}
 			},
 			"columnDelimiter": ",",
 			"rowDelimiter": "\n",
