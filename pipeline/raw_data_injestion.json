@@ -63,7 +63,7 @@
 									"type": "DatasetReference",
 									"parameters": {
 										"FileName": {
-											"value": "@item()",
+											"value": "@item().FileName",
 											"type": "Expression"
 										}
 									}
@@ -75,7 +75,7 @@
 									"type": "DatasetReference",
 									"parameters": {
 										"SinkFileName": {
-											"value": "@item()",
+											"value": "@item().FileName",
 											"type": "Expression"
 										}
 									}
