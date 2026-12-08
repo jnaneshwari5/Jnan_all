@@ -49,7 +49,7 @@
 								},
 								"enableStaging": false,
 								"translator": {
-									"value": "@if(equals(item().FileName,'DimAirline'),pipeline().parameters.DimAirline,if(equals(item().FileName,'DimFlight'),pipeline().parameters.DimFlight,pipeline().parameters.DimPassenger))",
+									"value": "@if(equals(item().FileName,'DimAirline.csv'),pipeline().parameters.DimAirline,if(equals(item().FileName,'DimFlight.csv'),pipeline().parameters.DimFlight,pipeline().parameters.DimPassenger))",
 									"type": "Expression"
 								}
 							},
