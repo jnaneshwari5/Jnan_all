@@ -31,7 +31,7 @@
 					"source": {
 						"type": "SqlServerSource",
 						"sqlReaderQuery": {
-							"value": "select * from dbo.FactBookings\nwhere booking_date > '@{formatDateTime(activity('LastLoad_Lookup').output.firstRow.lastload,'YYYY-MM-DD')}'\nand booking_date <= '@{formatDateTime(activity('LatestLoad_Lookup').output.firstRow,'YYYY-MM-DD')}'",
+							"value": "select * from dbo.FactBookings\nwhere booking_date > '@{formatDateTime(activity('LastLoad_Lookup').output.firstRow.lastload,'YYYY-MM-DD')}'\nand booking_date <= '@{formatDateTime(activity('LatestLoad_Lookup').output.firstRow.latestload,'YYYY-MM-DD')}'",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00",
