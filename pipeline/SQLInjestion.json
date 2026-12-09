@@ -5,8 +5,6 @@
 			{
 				"name": "Copy data1",
 				"type": "Copy",
-				"state": "Inactive",
-				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "LastLoad_Lookup",
@@ -33,7 +31,7 @@
 					"source": {
 						"type": "SqlServerSource",
 						"sqlReaderQuery": {
-							"value": "select * from dbo.FactBookings\nwhere cast(booking_date as date) > '@{formatDateTime(activity('LastLoad_Lookup').output.firstRow.lastload,'YYYY-MM-DD')}'\nand cast(booking_date as date) <= '@{formatDateTime(activity('LatestLoad_Lookup').output.firstRow.latestload,'YYYY-MM-DD')}'",
+							"value": "select * from dbo.FactBookings\nwhere cast(booking_date as date) > '@{formatDateTime(activity('LastLoad_Lookup').output.firstRow.lastload,'yyyy-MM-dd')}'\nand cast(booking_date as date) <= '@{formatDateTime(activity('LatestLoad_Lookup').output.firstRow.latestload,'yyyy-MM-dd')}'",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00",
@@ -74,6 +72,8 @@
 			{
 				"name": "LastLoad_Lookup",
 				"type": "Lookup",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [],
 				"policy": {
 					"timeout": "0.12:00:00",
@@ -132,8 +132,6 @@
 			{
 				"name": "Copy data2",
 				"type": "Copy",
-				"state": "Inactive",
-				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "Copy data1",
@@ -210,14 +208,16 @@
 					"secureOutput": false,
 					"secureInput": false
 				},
-				"userProperties": []
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "timeNow",
+					"value": {
+						"value": "@formatDateTime(activity('LatestLoad_Lookup').output.firstRow.latestload,'yyyy-MM-dd')\n",
+						"type": "Expression"
+					}
+				}
 			}
 		],
-		"parameters": {
-			"var_1": {
-				"type": "string"
-			}
-		},
 		"variables": {
 			"timeNow": {
 				"type": "String"
