@@ -1,0 +1,19 @@
+{
+	"name": "ADLS_sink_Parquet",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureDataLakeStorage1",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileSystem": "bronz"
+			},
+			"compressionCodec": "snappy"
+		},
+		"schema": []
+	}
+}

@@ -1,0 +1,22 @@
+{
+	"name": "JsonEmptyADLS",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureDataLakeStorage1",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Json",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "empty.json",
+				"folderPath": "latestload",
+				"fileSystem": "monitor"
+			}
+		},
+		"schema": {
+			"type": "object"
+		}
+	}
+}
