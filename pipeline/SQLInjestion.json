@@ -5,6 +5,8 @@
 			{
 				"name": "Copy data1",
 				"type": "Copy",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "LastLoad_Lookup",
@@ -31,7 +33,7 @@
 					"source": {
 						"type": "SqlServerSource",
 						"sqlReaderQuery": {
-							"value": "select * from dbo.FactBookings\nwhere booking_date > '@{formatDateTime(activity('LastLoad_Lookup').output.firstRow.lastload,'YYYY-MM-DD')}'\nand booking_date <= '@{formatDateTime(activity('LatestLoad_Lookup').output.firstRow.latestload,'YYYY-MM-DD')}'",
+							"value": "select * from dbo.FactBookings\nwhere cast(booking_date as date) > '@{formatDateTime(activity('LastLoad_Lookup').output.firstRow.lastload,'YYYY-MM-DD')}'\nand cast(booking_date as date) <= '@{formatDateTime(activity('LatestLoad_Lookup').output.firstRow.latestload,'YYYY-MM-DD')}'",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00",
@@ -130,6 +132,8 @@
 			{
 				"name": "Copy data2",
 				"type": "Copy",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "Copy data1",
@@ -190,8 +194,30 @@
 						"type": "DatasetReference"
 					}
 				]
+			},
+			{
+				"name": "Set variable1",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "LatestLoad_Lookup",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": []
 			}
 		],
+		"parameters": {
+			"var_1": {
+				"type": "string"
+			}
+		},
 		"variables": {
 			"timeNow": {
 				"type": "String"
